@@ -1,0 +1,13 @@
+Expert_Subset,Method,Macro_F1,ECE,Sel_Accuracy,Coverage
+CNNs only,B1_Uniform,98.56 +- 0.28,1.46 +- 0.22,N/A,N/A
+CNNs only,B3_Conf_Only,98.56 +- 0.31,0.68 +- 0.20,N/A,N/A
+CNNs only,ELGMF,98.39 +- 0.40,0.55 +- 0.23,99.73 +- 0.18,93.15 +- 0.92
+CNNs + LBP,B1_Uniform,98.54 +- 0.23,2.91 +- 0.23,N/A,N/A
+CNNs + LBP,B3_Conf_Only,98.54 +- 0.29,1.37 +- 0.21,N/A,N/A
+CNNs + LBP,ELGMF,98.53 +- 0.38,1.10 +- 0.23,99.78 +- 0.12,91.50 +- 1.24
+CNNs + GLCM,B1_Uniform,98.31 +- 0.30,7.25 +- 0.26,N/A,N/A
+CNNs + GLCM,B3_Conf_Only,98.48 +- 0.31,2.63 +- 0.28,N/A,N/A
+CNNs + GLCM,ELGMF,98.49 +- 0.43,2.01 +- 0.13,99.76 +- 0.21,87.48 +- 0.85
+Full (all),B1_Uniform,98.43 +- 0.29,7.16 +- 0.31,N/A,N/A
+Full (all),B3_Conf_Only,98.45 +- 0.34,2.87 +- 0.23,N/A,N/A
+Full (all),ELGMF,98.33 +- 0.30,1.87 +- 0.30,99.70 +- 0.26,87.98 +- 1.58

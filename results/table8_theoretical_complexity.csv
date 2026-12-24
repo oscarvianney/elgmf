@@ -1,0 +1,10 @@
+Component,Complexity,Approx
+LBP extraction,O(HxW),"O(224x224) = O(50,176)"
+GLCM extraction,O(HxWxDxA),"O(224x224x2x4) = O(401,408)"
+CNN feature extraction,O(F_i) per backbone,"MobileNetV2~3.4M, EfficientNet-B0~5.3M, SqueezeNet~1.2M FLOPs"
+KNN inference,O(N_train x d),O(N_train x d_LBP)
+MLP inference,O(d x h + h x C),O(d_GLCM x 256 + 256 x 4)
+SVM inference (RBF),O(N_sv x d),Depends on # support vectors
+ELGMF fusion,O(M x C),O(5 x 4) = O(20) - negligible
+Grad-CAM overhead,O(F_i) - 1 extra forward+backward,Same order as CNN inference
+Reject decision,O(C),O(4) - negligible

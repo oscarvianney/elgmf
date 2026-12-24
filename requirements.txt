@@ -1,0 +1,13 @@
+# Minimum versions that provide the APIs used by the code. See docs/TESTED_ENVIRONMENT.txt for the
+# exact versions of the smoke tests, and requirements-lock.txt for the exact versions of the paper run.
+numpy>=1.24
+scipy>=1.10
+pandas>=1.5
+scikit-learn>=1.2,<1.11
+scikit-image>=0.20
+matplotlib>=3.7
+seaborn>=0.12
+joblib>=1.2
+Pillow>=9.5
+torch>=2.0
+torchvision>=0.15

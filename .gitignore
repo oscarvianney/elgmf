@@ -1,0 +1,49 @@
+# ---- data and heavy artefacts: never commit ----------------------------------------
+/data/*
+!/data/README.md
+/features/
+/features_external/
+/features_size/
+/models/
+/logs/
+/figures/
+/results_ancien_protocole/
+/figures_ancien_protocole/
+/logs_ancien_protocole/
+/results_isotonique_complet/
+/figures_isotonique_complet/
+/logs_isotonique_complet/
+/_avant_correctif_*/
+
+# ---- Python / editors / OS ---------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.idea/
+.vscode/
+.venv/
+venv/
+env/
+.env
+.DS_Store
+Thumbs.db
+~$*
+
+# ---- archives and large files --------------------------------------------------------
+*.zip
+*.7z
+*.tar.gz
+*.pth
+*.pt
+*.pkl
+
+# ---- intermediate files of long runs (the final per-fold files are kept) ---------------
+/results/stress/*/_partial/
+/results/stress/progress.log
+/results/stress_every50/
+/results/stress_selftest/
+/results/stress_analysis_quick/
+/results/external/selftest/
+/results/stress_preview.png

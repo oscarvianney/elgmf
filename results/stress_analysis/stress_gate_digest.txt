@@ -1,0 +1,49 @@
+Exploratory diagnostics of the stress test (written after the results were seen; not part of the decision rule)
+conditions: clean, noise_2, blur_2, motion_2, gamma_2, bias_2, lowres_2, jpeg_2
+
+1. Focus term in the gate logit of the three CNN experts: share of the summed variance of alpha*S and beta*R
+   clean 98 % | noise_2 92 % | blur_2 92 % | motion_2 97 % | gamma_2 91 % | bias_2 93 % | lowres_2 90 % | jpeg_2 93 %
+   over the degraded conditions 90 to 97 %; clean 98 %
+
+2. Pairs of CNN experts (one right, one wrong on the same image): share of pairs in which the right one has the HIGHER score
+                pairs   confidence    focus   gate logit
+   clean          626        74.6 %   57.8 %       65.7 %
+   noise_2       4886        72.2 %   70.7 %       74.7 %
+   blur_2        4592        73.6 %   54.2 %       62.8 %
+   motion_2      1068        77.0 %   50.4 %       60.6 %
+   gamma_2       6602        78.4 %   85.7 %       89.8 %
+   bias_2        3196        74.3 %   57.1 %       64.7 %
+   lowres_2      4176        66.3 %   55.4 %       59.1 %
+   jpeg_2        3708        70.3 %   25.5 %       36.7 %
+   confidence: 66 to 78 % over all the conditions; focus: clean 58 %, 25 % (jpeg_2) to 86 % (gamma_2)
+
+3. Handcrafted experts: macro-F1 | share of the most predicted class | mean confidence | share with confidence >= 0.9 | accuracy there
+   LBP + KNN  clean       93.8 |  28 % | 0.94 |  88 % |  98 %
+   LBP + KNN  noise_2     12.5 |  98 % | 0.97 |  96 % |  29 %
+   LBP + KNN  blur_2      22.4 |  57 % | 0.74 |  37 % |  43 %
+   LBP + KNN  motion_2    71.4 |  32 % | 0.89 |  73 % |  82 %
+   LBP + KNN  gamma_2     45.4 |  52 % | 0.89 |  72 % |  60 %
+   LBP + KNN  bias_2      86.5 |  29 % | 0.92 |  79 % |  95 %
+   LBP + KNN  lowres_2    20.3 |  52 % | 0.70 |  28 % |  34 %
+   LBP + KNN  jpeg_2      41.7 |  44 % | 0.84 |  54 % |  62 %
+   GLCM + MLP clean       81.5 |  29 % | 0.81 |  43 % |  96 %
+   GLCM + MLP noise_2     30.0 |  63 % | 0.92 |  74 % |  49 %
+   GLCM + MLP blur_2      20.6 |  83 % | 0.79 |  28 % |  37 %
+   GLCM + MLP motion_2    69.6 |  33 % | 0.76 |  28 % |  91 %
+   GLCM + MLP gamma_2     25.4 |  66 % | 0.92 |  74 % |  44 %
+   GLCM + MLP bias_2      49.9 |  37 % | 0.76 |  30 % |  73 %
+   GLCM + MLP lowres_2    22.5 |  78 % | 0.77 |  22 % |  40 %
+   GLCM + MLP jpeg_2      67.0 |  36 % | 0.76 |  31 % |  91 %
+
+4. ELGMF with the five experts against the same gate on the three CNN experts (handcrafted experts removed)
+   macro-F1 % (mean over the folds) / selective risk % at 88 % coverage (pooled images); difference = three CNNs minus five experts
+   clean     five experts  98.3 /  0.31   three CNNs  98.4 /  0.21   macro-F1 +0.09 [-0.02, +0.22]   risk -0.10 [-0.21, -0.02]
+   noise_2   five experts  80.3 / 12.75   three CNNs  83.2 / 10.31   macro-F1 +2.90 [+2.43, +3.32]   risk -2.44 [-2.82, -2.10]
+   blur_2    five experts  75.2 / 18.01   three CNNs  79.9 / 13.01   macro-F1 +4.64 [+4.04, +5.07]   risk -5.00 [-5.46, -4.44]
+   motion_2  five experts  97.0 /  1.00   three CNNs  97.3 /  0.47   macro-F1 +0.34 [+0.11, +0.55]   risk -0.53 [-0.73, -0.32]
+   gamma_2   five experts  85.0 /  9.16   three CNNs  88.8 /  6.21   macro-F1 +3.78 [+3.23, +4.18]   risk -2.94 [-3.41, -2.56]
+   bias_2    five experts  90.2 /  5.78   three CNNs  89.4 /  5.31   macro-F1 -0.77 [-1.07, -0.45]   risk -0.47 [-0.76, -0.16]
+   lowres_2  five experts  54.8 / 33.92   three CNNs  58.3 / 30.05   macro-F1 +3.54 [+3.06, +4.09]   risk -3.87 [-4.36, -3.37]
+   jpeg_2    five experts  81.0 / 13.67   three CNNs  83.4 / 11.12   macro-F1 +2.42 [+1.92, +2.83]   risk -2.56 [-2.94, -2.17]
+   over the 7 degraded conditions: risk lower without the handcrafted experts in 7, macro-F1 higher in 6
+   with a 95 % interval that excludes 0: risk lower in 7, macro-F1 higher in 6, macro-F1 lower in 1

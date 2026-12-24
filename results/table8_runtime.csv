@@ -1,0 +1,11 @@
+Component,Total_Time_s,N_Samples,ms_per_image
+LBP+GLCM extraction,0.04,29495,0.0
+CNN finetune mobilenet_v2,0.58,22472,0.03
+CNN finetune efficientnet_b0,0.78,22472,0.03
+CNN finetune squeezenet1_0,0.2,22472,0.01
+Train lbp_knn,0.03,22472,0.0
+Train glcm_mlp,0.03,22472,0.0
+Train mobilenet_svm,0.03,22472,0.0
+Train efficientnet_svm,0.03,22472,0.0
+Train squeezenet_svm,0.02,22472,0.0
+GradCAM focus scores,0.0,7023,0.0

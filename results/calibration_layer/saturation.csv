@@ -1,0 +1,11 @@
+expert,layer,n_test,n_saturated,n_errors,n_errors_saturated,n_true_class_zero,share_saturated_pct
+lbp_knn,own,7023,6088,427,105,122,86.6866011675922
+lbp_knn,isotonic,7023,0,422,0,9,0.0
+glcm_mlp,own,7023,467,1245,2,1,6.649579951587641
+glcm_mlp,isotonic,7023,997,1269,14,42,14.19621244482415
+mobilenet_svm,own,7023,3557,214,5,0,50.64787128007974
+mobilenet_svm,isotonic,7023,4504,222,45,58,64.1321372632778
+efficientnet_svm,own,7023,4642,99,3,0,66.09710949736579
+efficientnet_svm,isotonic,7023,4655,100,31,39,66.28221557738858
+squeezenet_svm,own,7023,2974,176,2,0,42.34657553751958
+squeezenet_svm,isotonic,7023,4398,181,52,64,62.6228107646305

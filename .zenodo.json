@@ -1,0 +1,15 @@
+{
+  "title": "ELGMF: code, folds and per-image predictions for a selective explainable mixture framework for brain tumor MRI classification",
+  "upload_type": "software",
+  "description": "Code, fold indices, selected hyper-parameters and per-image predictions for the paper \"ELGMF: A Selective Explainable Mixture Framework for Brain Tumor MRI Classification\" (under review). The release contains the scripts that produce every table and figure of the paper from the stored predictions. The images are not redistributed.",
+  "creators": [
+    {"name": "Eone Etoua, Oscar Vianney", "affiliation": "Department of Computer Sciences, University of Yaound\u00e9 I, Yaound\u00e9, Cameroon"},
+    {"name": "Tapamo Kenfack, Hippolyte Michel", "affiliation": "Department of Computer Sciences, University of Yaound\u00e9 I, Yaound\u00e9, Cameroon"},
+    {"name": "Tapamo, Jules Raymond", "affiliation": "School of Engineering, University of KwaZulu-Natal, South Africa"}
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "version": "1.0.0",
+  "language": "eng",
+  "keywords": ["brain tumor MRI", "mixture of experts", "ensemble learning", "probability calibration", "Grad-CAM", "selective prediction", "explainable AI"]
+}

@@ -1,0 +1,18 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+Subset & Expert & N_pool & Fair_share & W_mean_pct & W_std_pct & Conf_mean & Ratio_to_fair \\
+\midrule
+CNNs only & E3 MobileNet & 3 & 33.3333 & 38.4279 & 24.9654 & 97.9338 & 1.1528 \\
+CNNs only & E4 EfficientNet & 3 & 33.3333 & 41.5896 & 25.5777 & 98.8497 & 1.2477 \\
+CNNs only & E5 SqueezeNet & 3 & 33.3333 & 19.9825 & 17.6582 & 97.2604 & 0.5995 \\
+CNNs + GLCM & E2 GLCM+MLP & 4 & 25.0000 & 17.6694 & 15.8395 & 80.6211 & 0.7068 \\
+CNNs + GLCM & E3 MobileNet & 4 & 25.0000 & 30.1215 & 15.9726 & 97.9338 & 1.2049 \\
+CNNs + GLCM & E4 EfficientNet & 4 & 25.0000 & 35.6041 & 20.8518 & 98.8497 & 1.4242 \\
+CNNs + GLCM & E5 SqueezeNet & 4 & 25.0000 & 16.6051 & 13.0795 & 97.2604 & 0.6642 \\
+Full (all) & E1 LBP+KNN & 5 & 20.0000 & 19.8588 & 14.4110 & 94.4244 & 0.9929 \\
+Full (all) & E2 GLCM+MLP & 5 & 20.0000 & 13.5835 & 13.2031 & 80.6211 & 0.6792 \\
+Full (all) & E3 MobileNet & 5 & 20.0000 & 23.7776 & 18.8623 & 97.9338 & 1.1889 \\
+Full (all) & E4 EfficientNet & 5 & 20.0000 & 31.6617 & 27.6335 & 98.8497 & 1.5831 \\
+Full (all) & E5 SqueezeNet & 5 & 20.0000 & 11.1184 & 15.3415 & 97.2604 & 0.5559 \\
+\bottomrule
+\end{tabular}

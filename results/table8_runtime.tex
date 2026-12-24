@@ -1,0 +1,16 @@
+\begin{tabular}{lrrr}
+\toprule
+Component & Total_Time_s & N_Samples & ms_per_image \\
+\midrule
+LBP+GLCM extraction & 0.0400 & 29495 & 0.0000 \\
+CNN finetune mobilenet_v2 & 0.5800 & 22472 & 0.0300 \\
+CNN finetune efficientnet_b0 & 0.7800 & 22472 & 0.0300 \\
+CNN finetune squeezenet1_0 & 0.2000 & 22472 & 0.0100 \\
+Train lbp_knn & 0.0300 & 22472 & 0.0000 \\
+Train glcm_mlp & 0.0300 & 22472 & 0.0000 \\
+Train mobilenet_svm & 0.0300 & 22472 & 0.0000 \\
+Train efficientnet_svm & 0.0300 & 22472 & 0.0000 \\
+Train squeezenet_svm & 0.0200 & 22472 & 0.0000 \\
+GradCAM focus scores & 0.0000 & 7023 & 0.0000 \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,22 @@
+{
+ "n_images": 7023,
+ "n_groups_with_copies": 300,
+ "n_images_in_groups": 726,
+ "groups_with_different_labels": 0,
+ "folds_used": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "groups_across_Training_and_Testing": 189,
+ "pixel_check": {
+  "n_descriptor_groups": 6597,
+  "n_pixel_groups": 6597,
+  "n_pairs": 6597,
+  "identical_partition": true,
+  "pixel_groups_with_copies": 300,
+  "pixel_images_in_groups": 726
+ }
+}

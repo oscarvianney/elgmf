@@ -1,0 +1,6 @@
+expert,name,errors,error_rate_percent
+E1,lbp_knn,422,6.008828136124164
+E2,glcm_mlp,1245,17.727466894489535
+E3,mobilenet_svm,214,3.047130855759647
+E4,efficientnet_svm,99,1.4096539940196497
+E5,squeezenet_svm,176,2.506051544923822

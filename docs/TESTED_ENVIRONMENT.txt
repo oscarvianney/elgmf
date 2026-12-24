@@ -1,0 +1,20 @@
+Environment of the smoke tests and of the development checks (Linux, CPU only, no GPU)
+Python 3.13.18
+joblib==1.6.0
+matplotlib==3.11.2
+numpy==2.5.3
+pandas==3.0.5
+pillow==13.0.0.post1
+pytest==9.1.1
+scikit-image==0.26.0
+scikit-learn==1.9.1
+scipy==1.18.1
+seaborn==0.13.2
+torch==2.16.0
+torchvision==0.29.2
+
+The stress test of the paper was run on Windows 11, CPU only, with Python 3.12.4 and torch 2.3.1+cpu (read from
+results/stress/meta.json). The automatic tests of GitHub run on Python 3.12 (.github/workflows/tests.yml).
+
+requirements-lock.txt (at the root of the repository) is the output of 'pip freeze' on the machine that produced the
+results of the paper.

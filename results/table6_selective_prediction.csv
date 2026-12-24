@@ -1,0 +1,7 @@
+Method,Coverage,Sel_Accuracy,Sel_Risk,AURC,E_AURC
+ELGMF,0.8798,0.9970,0.0030,0.0016,0.0014
+Best_Single,0.9986,0.9862,0.0138,0.0013,0.0012
+B0_Hard_Voting,0.9949,0.9850,0.0150,0.0011,0.0009
+B1_Uniform,N/A,N/A,N/A,0.0009,N/A
+B3_Conf_Only,N/A,N/A,N/A,0.0008,N/A
+B6_Stacking,N/A,N/A,N/A,0.0008,N/A

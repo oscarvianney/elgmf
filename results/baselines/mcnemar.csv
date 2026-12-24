@@ -1,0 +1,11 @@
+against,only_ELGMF,only_other,errors_ELGMF,errors_other,p,main,p_holm
+A2 uniform (calibrated),41,48,114,107,0.5250147872924269,True,1.0
+B3 confidence only (alpha of ELGMF),35,43,114,106,0.4282070357175807,True,1.0
+B6 stacking,28,52,114,90,0.009682849923057572,True,0.05809709953834543
+Best single,35,50,114,99,0.12839640292640084,True,0.5135856117056034
+"Learned gate (S, R of the CNNs)",20,40,114,94,0.01348929373119186,True,0.0674464686559593
+A1 uniform (uncalibrated),39,42,114,111,0.8243132151052083,True,1.0
+B3 confidence only (alpha tuned alone),35,43,114,106,0.4282070357175807,False,
+"ELGMF, wider grid (alpha, beta <= 20)",16,24,114,106,0.26818725105476915,False,
+"ELGMF, focus constant per expert",24,37,114,101,0.12373144253809215,False,
+Learned gate (S),28,43,114,99,0.09592363141082376,False,

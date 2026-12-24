@@ -1,0 +1,9 @@
+Expert_Subset,Method,Macro_F1,ECE
+CNNs only,B1_Uniform+T,98.56 +- 0.28,0.79 +- 0.19
+CNNs only,ELGMF+T,98.39 +- 0.40,0.60 +- 0.21
+CNNs + LBP,B1_Uniform+T,98.54 +- 0.23,0.60 +- 0.13
+CNNs + LBP,ELGMF+T,98.53 +- 0.38,0.56 +- 0.15
+CNNs + GLCM,B1_Uniform+T,98.31 +- 0.30,0.90 +- 0.30
+CNNs + GLCM,ELGMF+T,98.49 +- 0.43,0.68 +- 0.16
+Full (all),B1_Uniform+T,98.43 +- 0.29,0.74 +- 0.28
+Full (all),ELGMF+T,98.33 +- 0.30,0.59 +- 0.18

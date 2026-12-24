@@ -1,0 +1,29 @@
+{
+ "started": "2026-12-21 16:00:47",
+ "argv": [
+  "--severities",
+  "2"
+ ],
+ "torch": "2.3.1+cpu",
+ "python": "3.12.4",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "device": "cpu",
+ "every": 1,
+ "no_focus": false,
+ "folds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "conditions": [
+  "noise_2",
+  "blur_2",
+  "motion_2",
+  "gamma_2",
+  "bias_2",
+  "lowres_2",
+  "jpeg_2"
+ ]
+}

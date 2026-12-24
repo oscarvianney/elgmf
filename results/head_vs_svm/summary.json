@@ -1,0 +1,42 @@
+{
+ "disagreement_test": {
+  "efficientnet_svm": {
+   "n": 7023,
+   "n_disagree": 62,
+   "rate": 0.008828136124163463,
+   "rate_min_fold": 0.0028469750889679717,
+   "rate_max_fold": 0.014245014245014245,
+   "expert_right_when_disagree": 0.7193650793650794
+  },
+  "mobilenet_svm": {
+   "n": 7023,
+   "n_disagree": 120,
+   "rate": 0.01708671507902606,
+   "rate_min_fold": 0.012108262108262107,
+   "rate_max_fold": 0.026334519572953737,
+   "expert_right_when_disagree": 0.6481252293016999
+  },
+  "squeezenet_svm": {
+   "n": 7023,
+   "n_disagree": 365,
+   "rate": 0.05197209169870426,
+   "rate_min_fold": 0.030626780626780627,
+   "rate_max_fold": 0.06903914590747331,
+   "expert_right_when_disagree": 0.8205667672938901
+  }
+ },
+ "elgmf": {
+  "head class (paper)": {
+   "macro_f1": 0.9833164326070379,
+   "ece": 0.018712507243292088,
+   "coverage": 0.8798242945929777,
+   "selective_accuracy": 0.9969670041347298
+  },
+  "expert class": {
+   "macro_f1": 0.9840202454858435,
+   "ece": 0.020825315657161007,
+   "coverage": 0.874129837475033,
+   "selective_accuracy": 0.9977564701719274
+  }
+ }
+}

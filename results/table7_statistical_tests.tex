@@ -1,0 +1,54 @@
+\begin{tabular}{lllrrrlrrrlrrrrr}
+\toprule
+Method_A & Method_B & Metric & W_stat & W_Pvalue & W_EffectSize & W_Direction & T_stat & T_Pvalue & Cohens_d & T_Direction & W_Pcorrected & T_Pcorrected & W_Sig_corrected & T_Sig_corrected & Both_Significant \\
+\midrule
+ELGMF & Single_LBP_KNN & Macro_F1 & 0.0000 & 0.0625 & 1.0000 & A > B & 11.8362 & 0.0003 & 5.2933 & A > B & 1.0000 & 0.0129 & False & True & False \\
+ELGMF & Single_LBP_KNN & Balanced_Accuracy & 0.0000 & 0.0625 & 1.0000 & A > B & 11.3594 & 0.0003 & 5.0801 & A > B & 1.0000 & 0.0129 & False & True & False \\
+ELGMF & Single_LBP_KNN & ECE & 5.0000 & 0.6250 & 0.0667 & A > B & 0.8358 & 0.4503 & 0.3738 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Single_LBP_KNN & AURC & 0.0000 & 0.0625 & -1.0000 & A < B & -6.4244 & 0.0030 & -2.8731 & A < B & 1.0000 & 0.0960 & False & False & False \\
+ELGMF & Single_GLCM_MLP & Macro_F1 & 0.0000 & 0.0625 & 1.0000 & A > B & 22.9329 & 0.0000 & 10.2559 & A > B & 1.0000 & 0.0000 & False & True & False \\
+ELGMF & Single_GLCM_MLP & Balanced_Accuracy & 0.0000 & 0.0625 & 1.0000 & A > B & 23.3703 & 0.0000 & 10.4515 & A > B & 1.0000 & 0.0000 & False & True & False \\
+ELGMF & Single_GLCM_MLP & ECE & 0.0000 & 0.0625 & -1.0000 & A < B & -3.4591 & 0.0258 & -1.5470 & A < B & 1.0000 & 0.7482 & False & False & False \\
+ELGMF & Single_GLCM_MLP & AURC & 0.0000 & 0.0625 & -1.0000 & A < B & -16.3876 & 0.0001 & -7.3288 & A < B & 1.0000 & 0.0044 & False & True & False \\
+ELGMF & Single_MobileNet_SVM & Macro_F1 & 0.0000 & 0.0625 & 1.0000 & A > B & 5.5772 & 0.0051 & 2.4942 & A > B & 1.0000 & 0.1530 & False & False & False \\
+ELGMF & Single_MobileNet_SVM & Balanced_Accuracy & 0.0000 & 0.0625 & 1.0000 & A > B & 5.7092 & 0.0047 & 2.5532 & A > B & 1.0000 & 0.1457 & False & False & False \\
+ELGMF & Single_MobileNet_SVM & ECE & 0.0000 & 0.0625 & 1.0000 & A > B & 2.3512 & 0.0784 & 1.0515 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Single_MobileNet_SVM & AURC & 0.0000 & 0.0625 & -1.0000 & A < B & -2.4181 & 0.0729 & -1.0814 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Single_EfficientNet_SVM & Macro_F1 & 2.0000 & 0.1875 & -0.3333 & A < B & -1.6855 & 0.1672 & -0.7538 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Single_EfficientNet_SVM & Balanced_Accuracy & 3.0000 & 0.3125 & -0.3333 & A < B & -1.5617 & 0.1934 & -0.6984 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Single_EfficientNet_SVM & ECE & 0.0000 & 0.0625 & 1.0000 & A > B & 6.7807 & 0.0025 & 3.0324 & A > B & 1.0000 & 0.0850 & False & False & False \\
+ELGMF & Single_EfficientNet_SVM & AURC & 5.0000 & 0.6250 & 0.0667 & A > B & 0.7402 & 0.5003 & 0.3310 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Single_SqueezeNet_SVM & Macro_F1 & 0.0000 & 0.0625 & 1.0000 & A > B & 10.4000 & 0.0005 & 4.6510 & A > B & 1.0000 & 0.0205 & False & True & False \\
+ELGMF & Single_SqueezeNet_SVM & Balanced_Accuracy & 0.0000 & 0.0625 & 1.0000 & A > B & 10.0996 & 0.0005 & 4.5167 & A > B & 1.0000 & 0.0205 & False & True & False \\
+ELGMF & Single_SqueezeNet_SVM & ECE & 0.0000 & 0.0625 & 1.0000 & A > B & 10.5244 & 0.0005 & 4.7066 & A > B & 1.0000 & 0.0205 & False & True & False \\
+ELGMF & Single_SqueezeNet_SVM & AURC & 3.0000 & 0.3125 & -0.6000 & A < B & -1.1735 & 0.3057 & -0.5248 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Best_Single & Macro_F1 & 2.0000 & 0.1875 & -0.3333 & A < B & -1.6855 & 0.1672 & -0.7538 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Best_Single & Balanced_Accuracy & 3.0000 & 0.3125 & -0.3333 & A < B & -1.5617 & 0.1934 & -0.6984 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & Best_Single & ECE & 0.0000 & 0.0625 & 1.0000 & A > B & 6.7807 & 0.0025 & 3.0324 & A > B & 1.0000 & 0.0850 & False & False & False \\
+ELGMF & Best_Single & AURC & 5.0000 & 0.6250 & 0.0667 & A > B & 0.7402 & 0.5003 & 0.3310 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B0_Hard_Voting & Macro_F1 & 4.0000 & 0.4375 & -0.2000 & A > B & 0.7237 & 0.5093 & 0.3237 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B0_Hard_Voting & Balanced_Accuracy & 4.0000 & 0.4375 & -0.2000 & A > B & 0.8759 & 0.4305 & 0.3917 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B0_Hard_Voting & ECE & 0.0000 & 0.0625 & -1.0000 & A < B & -10.3958 & 0.0005 & -4.6492 & A < B & 1.0000 & 0.0205 & False & True & False \\
+ELGMF & B0_Hard_Voting & AURC & 2.0000 & 0.1875 & 0.7333 & A > B & 1.5221 & 0.2026 & 0.6807 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B1_Uniform & Macro_F1 & 5.0000 & 0.6250 & -0.2000 & A < B & -0.6735 & 0.5375 & -0.3012 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B1_Uniform & Balanced_Accuracy & 5.0000 & 0.6250 & -0.2000 & A < B & -0.5357 & 0.6206 & -0.2396 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B1_Uniform & ECE & 0.0000 & 0.0625 & -1.0000 & A < B & -33.3671 & 0.0000 & -14.9222 & A < B & 1.0000 & 0.0000 & False & True & False \\
+ELGMF & B1_Uniform & AURC & 2.0000 & 0.1875 & 0.7333 & A > B & 1.9008 & 0.1301 & 0.8501 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B2_Static & Macro_F1 & 5.0000 & 0.6250 & -0.2000 & A < B & -0.9027 & 0.4178 & -0.4037 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B2_Static & Balanced_Accuracy & 5.0000 & 0.6250 & -0.2000 & A < B & -0.8052 & 0.4658 & -0.3601 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B2_Static & ECE & 0.0000 & 0.0625 & -1.0000 & A < B & -39.2238 & 0.0000 & -17.5414 & A < B & 1.0000 & 0.0000 & False & True & False \\
+ELGMF & B2_Static & AURC & 2.0000 & 0.1875 & 0.7333 & A > B & 2.1087 & 0.1026 & 0.9430 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B3_Conf_Only & Macro_F1 & 5.0000 & 0.6250 & -0.3333 & A < B & -0.7607 & 0.4892 & -0.3402 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B3_Conf_Only & Balanced_Accuracy & 5.0000 & 0.6250 & -0.3333 & A < B & -0.6138 & 0.5726 & -0.2745 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B3_Conf_Only & ECE & 0.0000 & 0.0625 & -1.0000 & A < B & -7.6902 & 0.0015 & -3.4392 & A < B & 1.0000 & 0.0525 & False & False & False \\
+ELGMF & B3_Conf_Only & AURC & 1.0000 & 0.1250 & 0.4667 & A > B & 2.3107 & 0.0820 & 1.0334 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B4_Focus_Only & Macro_F1 & 1.0000 & 0.1250 & 0.4667 & A > B & 2.2983 & 0.0831 & 1.0278 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B4_Focus_Only & Balanced_Accuracy & 1.0000 & 0.1250 & 0.4667 & A > B & 2.2470 & 0.0879 & 1.0049 & A > B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B4_Focus_Only & ECE & 0.0000 & 0.0625 & -1.0000 & A < B & -9.7232 & 0.0006 & -4.3483 & A < B & 1.0000 & 0.0222 & False & True & False \\
+ELGMF & B4_Focus_Only & AURC & 0.0000 & 0.0625 & -1.0000 & A < B & -3.3420 & 0.0288 & -1.4946 & A < B & 1.0000 & 0.8064 & False & False & False \\
+ELGMF & B6_Stacking & Macro_F1 & 2.0000 & 0.1875 & -0.3333 & A < B & -1.8957 & 0.1309 & -0.8478 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B6_Stacking & Balanced_Accuracy & 2.0000 & 0.1875 & -0.3333 & A < B & -1.8955 & 0.1309 & -0.8477 & A < B & 1.0000 & 1.0000 & False & False & False \\
+ELGMF & B6_Stacking & ECE & 0.0000 & 0.0625 & 1.0000 & A > B & 8.8429 & 0.0009 & 3.9547 & A > B & 1.0000 & 0.0324 & False & True & False \\
+ELGMF & B6_Stacking & AURC & 2.0000 & 0.1875 & 0.7333 & A > B & 1.7937 & 0.1473 & 0.8022 & A > B & 1.0000 & 1.0000 & False & False & False \\
+\bottomrule
+\end{tabular}

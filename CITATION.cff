@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper (see README) and this repository."
+title: "ELGMF: a selective explainable mixture framework for brain tumor MRI classification (code)"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/oscarvianney/elgmf"
+authors:
+  - family-names: "Eone Etoua"
+    given-names: "Oscar Vianney"
+    affiliation: "Department of Computer Sciences, University of Yaoundé I, Yaoundé, Cameroon"
+  - family-names: "Tapamo Kenfack"
+    given-names: "Hippolyte Michel"
+    affiliation: "Department of Computer Sciences, University of Yaoundé I, Yaoundé, Cameroon"
+  - family-names: "Tapamo"
+    given-names: "Jules Raymond"
+    affiliation: "School of Engineering, University of KwaZulu-Natal, South Africa"
+keywords:
+  - brain tumor MRI
+  - mixture of experts
+  - ensemble learning
+  - probability calibration
+  - Grad-CAM
+  - selective prediction
+  - explainable AI

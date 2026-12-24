@@ -1,0 +1,5 @@
+Class,Precision,Recall,F1,Support
+glioma,0.9907,0.9852,0.9879,1621
+meningioma,0.9716,0.9787,0.9752,1645
+notumor,0.996,0.9955,0.9957,2000
+pituitary,0.9886,0.9875,0.988,1757

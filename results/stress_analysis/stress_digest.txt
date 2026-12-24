@@ -1,0 +1,191 @@
+STRESS TEST DIGEST
+  7 degraded condition(s) and the clean reference; folds pooled; bootstrap resamples: 2000
+
+1. Macro-F1 (%), mean over the folds
+  condition       ELGMF  ELGMF fix         B1         B2         B3   B6 stack       Best
+  clean           98.33      98.52      98.43      98.47      98.45      98.58      98.54
+  noise_2         80.32      74.41      62.55      65.20      60.54      76.06      90.25
+  blur_2          75.23      81.88      68.68      70.14      76.08      82.80      90.94
+  motion_2        96.97      97.89      97.48      97.58      97.79      97.57      97.65
+  gamma_2         84.99      79.04      66.38      69.02      68.79      68.37      91.06
+  bias_2          90.18      93.43      92.15      92.41      93.24      91.93      90.11
+  lowres_2        54.76      52.95      50.21      51.23      52.37      57.78      59.96
+  jpeg_2          80.96      87.93      87.88      88.33      88.60      87.24      92.09
+
+2. ECE (%), mean over the folds (raw probabilities, then after one temperature fitted on clean Val-Tune)
+  condition       ELGMF    ELGMF+T         B1       B1+T   B6 stack       Best
+  clean            1.87       0.59       7.16       0.74       0.57       0.74
+  noise_2          7.26       6.53       9.36      14.23       9.52       4.37
+  blur_2           3.78       8.35      10.12      10.12       6.55       2.70
+  motion_2         4.91       1.77      13.85       2.17       0.91       0.67
+  gamma_2          3.91       3.67       5.36      13.33      16.55       2.43
+  bias_2           2.82       2.99      13.41       1.96       2.66       3.92
+  lowres_2        17.36      23.03      12.26      22.94      22.16      20.85
+  jpeg_2           4.06       7.94      13.50       2.80       4.34       1.43
+
+3. Selective risk (%) at 88 % coverage, pooled images (accepted errors in the next table)
+  condition       ELGMF  ELGMF fix         B1         B2         B3   B6 stack       Best
+  clean            0.31       0.23       0.21       0.15       0.23       0.18       0.18
+  noise_2         12.75      20.10      27.70      25.24      28.83      15.52       5.47
+  blur_2          18.01      12.59      22.25      20.92      16.78      12.12       4.34
+  motion_2         1.00       0.71       0.57       0.57       0.73       0.49       0.34
+  gamma_2          9.16      15.87      27.20      24.92      24.79      24.43       4.09
+  bias_2           5.78       2.73       3.30       3.01       2.65       3.58       4.53
+  lowres_2        33.92      34.42      37.07      36.20      35.21      31.04      30.21
+  jpeg_2          13.67       6.63       7.23       6.91       6.42       7.25       3.43
+   accepted errors:
+  condition       ELGMF  ELGMF fix         B1         B2         B3   B6 stack       Best
+  clean              19         14         13          9         14         11         11
+  noise_2           788       1242       1712       1560       1782        959        338
+  blur_2           1113        778       1375       1293       1037        749        268
+  motion_2           62         44         35         35         45         30         21
+  gamma_2           566        981       1681       1540       1532       1510        253
+  bias_2            357        169        204        186        164        221        280
+  lowres_2         2096       2127       2291       2237       2176       1918       1867
+  jpeg_2            845        410        447        427        397        448        212
+
+4. AURC (%), mean over the folds
+  condition       ELGMF  ELGMF fix         B1         B2         B3   B6 stack       Best
+  clean            0.16       0.08       0.09       0.09       0.08       0.15       0.13
+  noise_2          7.54       8.73      10.70       9.92      11.98       6.59       2.51
+  blur_2           9.09       5.77       9.16       8.42       7.52       5.37       1.54
+  motion_2         0.38       0.22       0.27       0.24       0.23       0.30       0.22
+  gamma_2          4.02       7.42      11.48      10.52      11.23      12.16       1.45
+  bias_2           2.46       0.97       1.15       1.07       0.99       1.26       1.63
+  lowres_2        20.87      17.70      18.70      18.09      18.14      16.90      15.16
+  jpeg_2           5.14       2.40       2.49       2.36       2.30       2.71       1.26
+
+5. Deployed rule: every method keeps its clean confidence threshold. Coverage (%), then selective risk (%) of the accepted images
+   coverage (%):
+  condition       ELGMF         B1         B3   B6 stack       Best
+  clean            88.0       88.2       87.9       89.0       87.8
+  noise_2          26.0       25.8       23.7       42.1       53.9
+  blur_2           24.5       24.7       26.2       34.7       54.1
+  motion_2         64.5       65.2       67.1       73.3       79.5
+  gamma_2          41.2       35.2       34.2       44.9       48.8
+  bias_2           51.9       51.9       53.3       63.9       59.6
+  lowres_2         18.3       18.9       20.7       28.1       26.0
+  jpeg_2           43.0       43.6       44.8       49.6       45.3
+   selective risk (%):
+  condition       ELGMF         B1         B3   B6 stack       Best
+  clean            0.31       0.21       0.23       0.18       0.18
+  noise_2          2.90       2.21       1.98       4.87       1.35
+  blur_2           3.32       1.79       1.25       2.87       0.47
+  motion_2         0.27       0.22       0.17       0.31       0.22
+  gamma_2          1.31       2.71       2.58       8.38       0.47
+  bias_2           1.62       0.47       0.37       0.85       0.98
+  lowres_2        11.98       5.28       4.27       9.68       4.76
+  jpeg_2           1.59       0.82       0.54       0.60       0.28
+   accepted errors:
+  condition       ELGMF         B1         B3   B6 stack       Best
+  clean              19         13         14         11         11
+  noise_2            53         40         33        144         51
+  blur_2             57         31         23         70         18
+  motion_2           12         10          8         16         12
+  gamma_2            38         67         62        264         16
+  bias_2             59         17         14         38         41
+  lowres_2          154         70         62        191         87
+  jpeg_2             48         25         17         21          9
+
+6. Ranking of the images ELGMF decides: its own confidence against the consensus score (probability of the decided class in the uniform vote)
+   AURC (%):  own confidence | consensus score          risk at matched coverage (%):  own | consensus
+  clean       0.157 |  0.088                        0.31 |   0.21
+  noise_2     7.541 |  7.657                       12.75 |  17.18
+  blur_2      9.090 |  8.866                       18.01 |  20.97
+  motion_2    0.383 |  0.259                        1.00 |   0.53
+  gamma_2     4.023 |  6.822                        9.16 |  13.41
+  bias_2      2.456 |  1.257                        5.78 |   3.56
+  lowres_2   20.874 | 18.876                       33.92 |  36.94
+  jpeg_2      5.135 |  3.170                       13.67 |   9.58
+
+7. Paired differences on the pooled images (95 % bootstrap interval; + = first method higher)
+   ELGMF minus B1 uniform: macro-F1 (points)
+  clean        -0.10  [  -0.37,   +0.17]  
+  noise_2     +17.66  [ +16.64,  +18.65]  ELGMF better
+  blur_2       +6.61  [  +5.73,   +7.52]  ELGMF better
+  motion_2     -0.51  [  -0.88,   -0.16]  ELGMF worse
+  gamma_2     +18.63  [ +17.64,  +19.70]  ELGMF better
+  bias_2       -1.97  [  -2.51,   -1.41]  ELGMF worse
+  lowres_2     +4.56  [  +3.67,   +5.39]  ELGMF better
+  jpeg_2       -6.85  [  -7.63,   -6.10]  ELGMF worse
+   ELGMF minus B1 uniform: selective risk at matched coverage (points)
+  clean        +0.10  [  +0.00,   +0.23]  
+  noise_2     -14.95  [ -15.79,  -13.96]  ELGMF better
+  blur_2       -4.24  [  -5.00,   -3.44]  ELGMF better
+  motion_2     +0.44  [  +0.21,   +0.63]  ELGMF worse
+  gamma_2     -18.04  [ -19.03,  -17.10]  ELGMF better
+  bias_2       +2.48  [  +2.05,   +2.93]  ELGMF worse
+  lowres_2     -3.16  [  -3.88,   -2.43]  ELGMF better
+  jpeg_2       +6.44  [  +5.81,   +7.14]  ELGMF worse
+   ELGMF+T minus B1+T: ECE (points)
+  clean        +0.01  [  -0.30,   +0.25]  
+  noise_2      -8.30  [  -9.35,   -7.12]  ELGMF better
+  blur_2       -1.61  [  -2.42,   -0.86]  ELGMF better
+  motion_2     -0.26  [  -0.59,   +0.08]  
+  gamma_2     -10.12  [ -11.01,   -8.89]  ELGMF better
+  bias_2       +2.03  [  +1.22,   +2.52]  ELGMF worse
+  lowres_2     +0.15  [  -0.59,   +0.88]  
+  jpeg_2       +6.44  [  +5.58,   +7.05]  ELGMF worse
+   ELGMF minus B6 stacking: selective risk at matched coverage (points)
+  clean        +0.13  [  +0.00,   +0.29]  ELGMF worse
+  noise_2      -2.77  [  -3.38,   -2.01]  ELGMF better
+  blur_2       +5.89  [  +5.15,   +6.64]  ELGMF worse
+  motion_2     +0.52  [  +0.28,   +0.74]  ELGMF worse
+  gamma_2     -15.28  [ -16.21,  -14.37]  ELGMF better
+  bias_2       +2.20  [  +1.70,   +2.73]  ELGMF worse
+  lowres_2     +2.88  [  +2.12,   +3.61]  ELGMF worse
+  jpeg_2       +6.42  [  +5.68,   +7.17]  ELGMF worse
+   ELGMF minus Best single: selective risk at matched coverage (points)
+  clean        +0.13  [  +0.03,   +0.28]  ELGMF worse
+  noise_2      +7.28  [  +6.66,   +7.95]  ELGMF worse
+  blur_2      +13.67  [ +12.80,  +14.58]  ELGMF worse
+  motion_2     +0.66  [  +0.42,   +0.89]  ELGMF worse
+  gamma_2      +5.06  [  +4.42,   +5.66]  ELGMF worse
+  bias_2       +1.25  [  +0.74,   +1.78]  ELGMF worse
+  lowres_2     +3.71  [  +2.86,   +4.48]  ELGMF worse
+  jpeg_2      +10.24  [  +9.42,  +11.10]  ELGMF worse
+   ELGMF minus ELGMF (focus fixed): macro-F1 (points); the observed Grad-CAM focus against its clean mean
+  clean        -0.19  [  -0.42,   +0.02]  
+  noise_2      +5.78  [  +4.93,   +6.63]  ELGMF better
+  blur_2       -6.51  [  -7.38,   -5.65]  ELGMF worse
+  motion_2     -0.91  [  -1.26,   -0.59]  ELGMF worse
+  gamma_2      +5.88  [  +5.06,   +6.68]  ELGMF better
+  bias_2       -3.25  [  -3.78,   -2.71]  ELGMF worse
+  lowres_2     +1.86  [  +1.09,   +2.63]  ELGMF better
+  jpeg_2       -6.89  [  -7.65,   -6.17]  ELGMF worse
+   ELGMF minus ELGMF (focus fixed): selective risk at matched coverage (points); the observed focus against its clean mean
+  clean        +0.08  [  -0.03,   +0.23]  
+  noise_2      -7.35  [  -8.02,   -6.51]  ELGMF better
+  blur_2       +5.42  [  +4.77,   +6.12]  ELGMF worse
+  motion_2     +0.29  [  +0.10,   +0.49]  ELGMF worse
+  gamma_2      -6.72  [  -7.36,   -5.92]  ELGMF better
+  bias_2       +3.04  [  +2.61,   +3.50]  ELGMF worse
+  lowres_2     -0.50  [  -1.13,   +0.12]  
+  jpeg_2       +7.04  [  +6.41,   +7.67]  ELGMF worse
+
+8. Gate: mean weight of each expert, and how much more weight goes to the experts that are right than equal weights give (points)
+  condition          LBP        GLCM   MobileNet      EffNet  SqueezeNet   alignment
+  clean            0.199       0.136       0.238       0.317       0.111        3.69
+  noise_2          0.207       0.176       0.272       0.286       0.059       10.30
+  blur_2           0.112       0.113       0.327       0.354       0.094       10.77
+  motion_2         0.175       0.104       0.276       0.331       0.113        6.64
+  gamma_2          0.164       0.177       0.286       0.324       0.049       17.24
+  bias_2           0.181       0.101       0.299       0.324       0.095        6.17
+  lowres_2         0.099       0.120       0.377       0.330       0.074        7.49
+  jpeg_2           0.137       0.109       0.359       0.285       0.109        3.29
+
+9. Macro-F1 (%) of each expert alone, pooled images
+  condition       EffNet        GLCM         LBP   MobileNet  SqueezeNet
+  clean            98.54       81.47       93.82       96.83       97.40
+  noise_2          90.26       30.00       12.49       70.11       61.19
+  blur_2           90.96       20.65       22.40       74.21       63.46
+  motion_2         97.65       69.64       71.39       94.77       96.05
+  gamma_2          91.06       25.40       45.39       78.80       41.72
+  bias_2           90.14       49.90       86.47       87.06       81.70
+  lowres_2         60.12       22.49       20.27       57.79       51.08
+  jpeg_2           92.09       67.03       41.70       76.15       91.51
+
+10. Decision rule (fixed before the results; ELGMF against uniform voting on the degraded conditions)
+   conditions 7: ELGMF better on macro-F1 or selective risk and worse on neither in 4; worse in 3; mixed in 0; no difference in 0
+   route A needs at least 3 wins in at least 3 families and at most 1 losses; families with a win: blur, gamma, lowres, noise
+   RESULT OF THE RULE: route B  (simple fusion does as well)

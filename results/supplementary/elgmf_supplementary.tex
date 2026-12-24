@@ -1,0 +1,446 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\renewcommand{\thetable}{S\arabic{table}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\title{Supplementary Material for ``ELGMF: A Selective Explainable Mixture Framework for Brain Tumor MRI Classification''}
+\author{Oscar Vianney Eone Etoua, Hippolyte Michel Tapamo Kenfack, Jules Raymond Tapamo}
+\date{}
+\begin{document}
+\maketitle
+
+This file contains the supplementary tables S1 to S12 cited in the main text. Every value is computed by
+\texttt{scripts/make\_supplementary\_tables.py} from the files written by the scripts of the code repository, and nothing is retrained.
+Section and table numbers refer to the main text.
+
+
+\setcounter{table}{0}
+\begin{table}[htbp]
+\centering
+\caption{Values chosen in each fold. $\alpha$ and $\beta$ (grid $\{0, 0.5, 1, 2, 5\}$) and $\theta^\ast$ (grid of 14 values from 0.30 to 0.95) are chosen on Val-Tune; $r_0$ is the mean Grad-CAM focus score of the three CNN experts on Val-Calib. Coverage is the share of the images with $\mathrm{Conf}(x)\ge\theta^\ast$.}
+\label{tab:S1}
+\footnotesize
+\begin{tabular}{ccccccc}
+\toprule
+Fold & $\alpha$ & $\beta$ & $r_0$ & $\theta^\ast$ & Val-Tune coverage (\%) & Test coverage (\%) \\
+\midrule
+0 & 5 & 1 & 6.190 & 0.95 & 86.3 & 88.1 \\
+1 & 5 & 0.5 & 6.199 & 0.95 & 85.9 & 87.0 \\
+2 & 5 & 1 & 6.188 & 0.95 & 87.5 & 88.2 \\
+3 & 5 & 1 & 6.311 & 0.95 & 87.9 & 90.7 \\
+4 & 5 & 0.5 & 6.155 & 0.95 & 86.3 & 85.9 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize $\alpha=5$ and $\theta^\ast=0.95$ are the largest values of their grids in every fold (see Tables~S3 and S4 for what happens with a wider grid for $\alpha$ and $\beta$, and for the whole sweep of $\theta$).}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Inputs and terms of the gate $g_i(x)=\alpha S_i(x)+\beta R_i(x)$. (a) Distribution of the confidence $S_i$ and of the focus score $R_i$ over the 7{,}023 test images (median and interquartile range; $R_i=r_0$ for the two handcrafted experts, and $r_0$ differs slightly between folds). (b) Contribution of the two terms, averaged over the five folds, with the $\alpha$ and $\beta$ of each fold.}
+\label{tab:S2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+(a) Expert & Median $S_i$ & Interquartile range of $S_i$ & Median $R_i$ & Interquartile range of $R_i$ \\
+\midrule
+LBP + KNN ($E_1$) & 0.983 & 0.973 to 0.985 & 6.19 & 6.19 to 6.20 \\
+GLCM + MLP ($E_2$) & 0.862 & 0.669 to 0.963 & 6.19 & 6.19 to 6.20 \\
+MobileNetV2 + SVM ($E_3$) & 0.999 & 0.994 to 1.000 & 6.32 & 5.45 to 7.35 \\
+EfficientNet-B0 + SVM ($E_4$) & 1.000 & 0.998 to 1.000 & 6.00 & 4.87 to 8.47 \\
+SqueezeNet + SVM ($E_5$) & 0.998 & 0.990 to 1.000 & 4.57 & 3.74 to 5.85 \\
+\bottomrule
+\end{tabular}
+\par\bigskip
+\begin{tabular}{lcccccccc}
+\toprule
+(b) Expert & sd $\alpha S_i$ & sd $\beta R_i$ & corr. & Var. $\alpha S_i$ (\%) & Var. $\beta R_i$ (\%) & Mean $w_i$ (\%) & Mean $\lvert w_i-0.2\rvert$ (\%) & Largest $w_i$ (\% of images) \\
+\midrule
+$E_1$ LBP + KNN & 0.530 & 0 & -- & 100.0 & 0 & 19.9 & 12.3 & 20.2 \\
+$E_2$ GLCM + MLP & 0.878 & 0 & -- & 100.0 & 0 & 13.6 & 13.1 & 13.1 \\
+$E_3$ MobileNetV2 & 0.343 & 1.223 & -0.33 & 12.2 & 110.7 & 23.8 & 13.7 & 26.2 \\
+$E_4$ EfficientNet-B0 & 0.261 & 2.026 & -0.11 & 2.4 & 100.8 & 31.7 & 20.8 & 34.0 \\
+$E_5$ SqueezeNet & 0.402 & 1.735 & -0.04 & 6.7 & 95.5 & 11.1 & 14.9 & 6.5 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize The variance shares are $\mathrm{Var}(\alpha S_i)/\mathrm{Var}(g_i)$ and $\mathrm{Var}(\beta R_i)/\mathrm{Var}(g_i)$ over the images; they add up to more than 100\% when the two terms are negatively correlated. corr.: correlation between $\alpha S_i$ and $\beta R_i$ over the images. Var.: share of the variance of $g_i$. A fair weight is 0.2. Largest $w_i$: share of the images on which the expert has the largest weight.}
+\end{table}
+
+\setcounter{table}{2}
+\begin{table}[htbp]
+\centering
+\caption{Rescaled inputs and wider grid for $\alpha$ and $\beta$. Each variant is tuned on Val-Tune with the same criterion as ELGMF (mean expected clinical risk); the wider grid is $\{0, 0.5, 1, 2, 5, 10, 20\}$ for both parameters. Macro-F1, ECE and AURC are in \% (mean $\pm$ standard deviation over the five folds); the last five columns give $(\alpha,\beta)$ in folds 0 to 4. Standardization uses the mean and standard deviation of each expert on Val-Tune; for the handcrafted experts, $R_i$ is set to 0.}
+\label{tab:S3}
+\scriptsize
+\begin{tabular}{lcccccccc}
+\toprule
+Variant & Macro-F1 & ECE & AURC & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Fold 4 \\
+\midrule
+ELGMF as in the paper, grid $\{0, 0.5, 1, 2, 5\}$ & $98.33\pm0.30$ & $1.87\pm0.30$ & $0.16\pm0.07$ & (5, 1) & (5, 0.5) & (5, 1) & (5, 1) & (5, 0.5) \\
+No rescaling, wider grid & $98.45\pm0.34$ & $0.50\pm0.14$ & $0.23\pm0.12$ & (20, 0.5) & (20, 0.5) & (20, 0.5) & (20, 1) & (20, 0.5) \\
+$S_i$ and $R_i$ standardized, wider grid & $97.82\pm0.43$ & $0.96\pm0.17$ & $0.61\pm0.16$ & (10, 20) & (5, 10) & (10, 20) & (5, 20) & (5, 20) \\
+$S_i$ and $R_i$ divided by their sd, wider grid & $98.69\pm0.26$ & $0.71\pm0.22$ & $0.14\pm0.08$ & (2, 5) & (20, 2) & (20, 0) & (20, 20) & (5, 20) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\setcounter{table}{3}
+\begin{table}[htbp]
+\centering
+\caption{Sweep of the rejection threshold $\theta$, mean over the five folds. Val-Tune: coverage, error rate of the accepted images and mean label-free expected clinical risk $\rho$ of the accepted images (the quantity minimized by the rule of Section~V-D, in units of the cost matrix). Test: coverage, error rate of the accepted images, and number of tumor-predicted-as-no-tumor errors among the accepted test images, summed over the five folds.}
+\label{tab:S4}
+\footnotesize
+\begin{tabular}{ccccccc}
+\toprule
+$\theta$ & \multicolumn{3}{c}{Val-Tune} & \multicolumn{3}{c}{Test} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & Coverage (\%) & Error (\%) & $\rho$ & Coverage (\%) & Error (\%) & T$\to$N errors \\
+\midrule
+0.30 & 100.0 & 1.99 & 0.0726 & 100.0 & 1.62 & 7 \\
+0.35 & 100.0 & 1.99 & 0.0726 & 100.0 & 1.62 & 7 \\
+0.40 & 100.0 & 1.99 & 0.0726 & 100.0 & 1.62 & 7 \\
+0.45 & 100.0 & 1.99 & 0.0726 & 100.0 & 1.61 & 6 \\
+0.50 & 99.9 & 1.92 & 0.0717 & 99.9 & 1.58 & 6 \\
+0.55 & 99.5 & 1.75 & 0.0695 & 99.6 & 1.43 & 6 \\
+0.60 & 98.9 & 1.48 & 0.0652 & 99.3 & 1.32 & 5 \\
+0.65 & 98.4 & 1.34 & 0.0613 & 98.8 & 1.10 & 5 \\
+0.70 & 97.7 & 1.17 & 0.0589 & 98.4 & 0.97 & 5 \\
+0.75 & 97.2 & 1.06 & 0.0566 & 98.0 & 0.87 & 3 \\
+0.80 & 96.5 & 0.89 & 0.0545 & 97.1 & 0.76 & 3 \\
+0.85 & 95.1 & 0.67 & 0.0496 & 95.8 & 0.65 & 3 \\
+0.90 & 92.6 & 0.46 & 0.0444 & 93.8 & 0.45 & 3 \\
+0.95 & 86.8 & 0.20 & 0.0387 & 88.0 & 0.30 & 0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize The coverage constraint (at least 70\% of Val-Tune) holds for every threshold in every fold (5 of 5 folds at each threshold). The mean risk $\rho$ decreases as $\theta$ increases on the feasible values in 5 of 5 folds, so the rule selects the largest feasible value, $\theta^\ast=0.95$, in 5 of 5 folds.}
+\end{table}
+
+\setcounter{table}{4}
+\begin{table}[htbp]
+\centering
+\caption{Sizes of the four partitions in each fold, by class. The five test partitions are disjoint and cover the 7{,}023 images; Val-Calib and Val-Tune are the two halves of the validation set drawn from the images that are not in Test (Section~V-D).}
+\label{tab:S5}
+\footnotesize
+\begin{tabular}{clccccc}
+\toprule
+Fold & Partition & Glioma & Meningioma & No tumor & Pituitary & Total \\
+\midrule
+\multirow{4}{*}{0} & Train & 1036 & 1053 & 1280 & 1125 & 4494 \\
+ & Val-Calib & 126 & 135 & 170 & 131 & 562 \\
+ & Val-Tune & 134 & 128 & 150 & 150 & 562 \\
+ & Test & 325 & 329 & 400 & 351 & 1405 \\
+\midrule
+\multirow{4}{*}{1} & Train & 1037 & 1053 & 1280 & 1124 & 4494 \\
+ & Val-Calib & 128 & 135 & 167 & 132 & 562 \\
+ & Val-Tune & 132 & 128 & 153 & 149 & 562 \\
+ & Test & 324 & 329 & 400 & 352 & 1405 \\
+\midrule
+\multirow{4}{*}{2} & Train & 1037 & 1053 & 1280 & 1124 & 4494 \\
+ & Val-Calib & 128 & 136 & 163 & 135 & 562 \\
+ & Val-Tune & 132 & 127 & 157 & 146 & 562 \\
+ & Test & 324 & 329 & 400 & 352 & 1405 \\
+\midrule
+\multirow{4}{*}{3} & Train & 1037 & 1053 & 1280 & 1125 & 4495 \\
+ & Val-Calib & 128 & 136 & 163 & 135 & 562 \\
+ & Val-Tune & 132 & 127 & 157 & 146 & 562 \\
+ & Test & 324 & 329 & 400 & 351 & 1404 \\
+\midrule
+\multirow{4}{*}{4} & Train & 1037 & 1053 & 1280 & 1125 & 4495 \\
+ & Val-Calib & 128 & 135 & 164 & 135 & 562 \\
+ & Val-Tune & 132 & 128 & 156 & 146 & 562 \\
+ & Test & 324 & 329 & 400 & 351 & 1404 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\setcounter{table}{5}
+\begin{table}[htbp]
+\centering
+\caption{Hyperparameters chosen in each fold. The SVM penalty $C\in\{0.1, 1, 10, 100\}$ and the KNN neighborhood size $k\in\{3, 5, 7, 11, 15\}$ are chosen on Val-Calib by balanced accuracy, each candidate being fitted on Train. The MLP has two hidden layers and no searched hyperparameter.}
+\label{tab:S6}
+\footnotesize
+\begin{tabular}{cccccc}
+\toprule
+Fold & LBP + KNN: $k$ & GLCM + MLP: hidden units & MobileNetV2: $C$ & EfficientNet-B0: $C$ & SqueezeNet: $C$ \\
+\midrule
+0 & 3 & (256, 128) & 1 & 10 & 10 \\
+1 & 3 & (256, 128) & 1 & 0.1 & 10 \\
+2 & 3 & (256, 128) & 100 & 1 & 10 \\
+3 & 3 & (256, 128) & 10 & 0.1 & 10 \\
+4 & 3 & (256, 128) & 0.1 & 0.1 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\setcounter{table}{6}
+\begin{table}[htbp]
+\centering
+\caption{Probability layer of each expert in each fold. Each cell gives the log-loss on Val-Tune of the isotonic layer (fitted on Val-Calib) and of the classifier's own probabilities, in this order; the layer with the lower log-loss, in bold, is the one used by ELGMF (ties keep the own probabilities).}
+\label{tab:S7}
+\scriptsize
+\begin{tabular}{lccccc}
+\toprule
+Expert & Fold 0 & Fold 1 & Fold 2 & Fold 3 & Fold 4 \\
+\midrule
+LBP + KNN ($E_1$) & \textbf{0.277} / 0.418 & \textbf{0.243} / 0.582 & \textbf{0.210} / 0.455 & \textbf{0.203} / 0.424 & \textbf{0.193} / 0.568 \\
+GLCM + MLP ($E_2$) & 0.795 / \textbf{0.554} & 0.741 / \textbf{0.513} & 0.698 / \textbf{0.534} & 0.590 / \textbf{0.490} & 0.518 / \textbf{0.509} \\
+MobileNetV2 + SVM ($E_3$) & 0.381 / \textbf{0.129} & 0.372 / \textbf{0.102} & 0.228 / \textbf{0.098} & 0.181 / \textbf{0.067} & 0.268 / \textbf{0.095} \\
+EfficientNet-B0 + SVM ($E_4$) & 0.182 / \textbf{0.112} & 0.336 / \textbf{0.083} & 0.116 / \textbf{0.043} & 0.192 / \textbf{0.061} & 0.276 / \textbf{0.058} \\
+SqueezeNet + SVM ($E_5$) & 0.531 / \textbf{0.081} & 0.103 / \textbf{0.090} & 0.177 / \textbf{0.075} & 0.166 / \textbf{0.065} & 0.287 / \textbf{0.088} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\setcounter{table}{7}
+\begin{table}[htbp]
+\centering
+\caption{Clinical cost of the errors. The cost matrix of Table~3 gives 6 to a tumor predicted as no tumor (T$\to$N), 3 to a no-tumor image predicted as a tumor (N$\to$T) and 1 to a confusion between two tumor types. Left: the 7{,}023 test images pooled over the folds, without rejection. Right: the images that each method accepts when every method accepts the same share of the images, 88.0\% (the coverage of ELGMF at its own thresholds is 87.98\%), that is 6{,}180 images, the most confident ones for that method.}
+\label{tab:S8}
+\footnotesize
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{5}{c}{All test images} & \multicolumn{3}{c}{Accepted images} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+Method & Errors & T$\to$N & N$\to$T & Between tumors & Cost & Errors & T$\to$N & Cost \\
+\midrule
+A1 Uniform, own probabilities & 111 & 16 & 18 & 77 & 227 & 11 & 2 & 21 \\
+B1 Soft Voting & 107 & 16 & 15 & 76 & 217 & 13 & 2 & 23 \\
+Best Single ($E_4$) & 99 & 11 & 11 & 77 & 176 & 11 & 1 & 20 \\
+B0 Hard Voting & 121 & 16 & 15 & 90 & 231 & 13 & 2 & 23 \\
+B2 Weighted & 105 & 15 & 18 & 72 & 216 & 9 & 2 & 19 \\
+B3 Confidence & 106 & 17 & 14 & 75 & 219 & 14 & 4 & 34 \\
+B4 Focus & 126 & 7 & 26 & 93 & 213 & 28 & 2 & 44 \\
+B6 Stacking & 90 & 8 & 9 & 73 & 148 & 5 & 3 & 20 \\
+B8a Learned gate (S) & 99 & 12 & 10 & 77 & 179 & 11 & 3 & 26 \\
+B8b Learned gate (S, R) & 94 & 10 & 10 & 74 & 164 & 11 & 3 & 26 \\
+\textbf{ELGMF} & 114 & 7 & 22 & 85 & 193 & 19 & 0 & 23 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize Cost = 6 $\times$ T$\to$N + 3 $\times$ N$\to$T + 1 $\times$ between tumors. B0 accepts 6{,}184 images because of ties in its confidence.}
+\end{table}
+
+\setcounter{table}{8}
+\begin{table}[htbp]
+\centering
+\caption{Wilcoxon signed-rank tests of ELGMF against each comparison method over the five folds (two-sided). For each metric, the first column is the $p$-value and the second the $p$-value after Holm correction over the 48 tests. With five folds the smallest possible two-sided $p$-value is $2/2^5=0.0625$.}
+\label{tab:S9}
+\scriptsize
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{Macro-F1} & \multicolumn{2}{c}{Balanced accuracy} & \multicolumn{2}{c}{ECE} & \multicolumn{2}{c}{AURC} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Comparison method & $p$ & $p_{\mathrm{Holm}}$ & $p$ & $p_{\mathrm{Holm}}$ & $p$ & $p_{\mathrm{Holm}}$ & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+LBP + KNN & 0.0625 & 1.000 & 0.0625 & 1.000 & 0.6250 & 1.000 & 0.0625 & 1.000 \\
+GLCM + MLP & 0.0625 & 1.000 & 0.0625 & 1.000 & 0.0625 & 1.000 & 0.0625 & 1.000 \\
+MobileNetV2 & 0.0625 & 1.000 & 0.0625 & 1.000 & 0.0625 & 1.000 & 0.0625 & 1.000 \\
+EfficientNet-B0 & 0.1875 & 1.000 & 0.3125 & 1.000 & 0.0625 & 1.000 & 0.6250 & 1.000 \\
+SqueezeNet & 0.0625 & 1.000 & 0.0625 & 1.000 & 0.0625 & 1.000 & 0.3125 & 1.000 \\
+Best Single & 0.1875 & 1.000 & 0.3125 & 1.000 & 0.0625 & 1.000 & 0.6250 & 1.000 \\
+B0 Hard Voting & 0.4375 & 1.000 & 0.4375 & 1.000 & 0.0625 & 1.000 & 0.1875 & 1.000 \\
+B1 Soft Voting & 0.6250 & 1.000 & 0.6250 & 1.000 & 0.0625 & 1.000 & 0.1875 & 1.000 \\
+B2 Weighted & 0.6250 & 1.000 & 0.6250 & 1.000 & 0.0625 & 1.000 & 0.1875 & 1.000 \\
+B3 Confidence & 0.6250 & 1.000 & 0.6250 & 1.000 & 0.0625 & 1.000 & 0.1250 & 1.000 \\
+B4 Focus & 0.1250 & 1.000 & 0.1250 & 1.000 & 0.0625 & 1.000 & 0.0625 & 1.000 \\
+B6 Stacking & 0.1875 & 1.000 & 0.1875 & 1.000 & 0.0625 & 1.000 & 0.1875 & 1.000 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize 23 of the 48 tests reach the smallest possible value, 0.0625, which is the case when the difference has the same sign in the five folds. After Holm correction over 48 tests no Wilcoxon test can be significant at the 5\% level, so the conclusions of the main text rest on the paired $t$-tests, whose assumptions are also fragile with five folds.}
+\end{table}
+
+\setcounter{table}{9}
+\begin{table}[htbp]
+\centering
+\caption{Degradations of the stress test (Section VI-L). Each family is applied alone to the grey-level test image, with a random seed that depends only on the family, the severity and the image, and the degraded image is saved as an 8-bit PNG, so that the experts read it as they read the original files. Lengths in pixels are given for a 512-pixel image and scaled with the smaller side of each image. The severities in bold were run; the main text uses severity 2.}
+\label{tab:S10}
+\scriptsize
+\begin{tabular}{lp{3.9cm}p{4.3cm}ccc}
+\toprule
+Degradation & Imitates & Parameter & Severity 1 & Severity 2 & Severity 3 \\
+\midrule
+Rician noise & magnitude of the image plus Gaussian noise on its real and imaginary parts & standard deviation, as a fraction of the full intensity range & 0.03 & \textbf{0.06} & 0.12 \\
+Gaussian blur & loss of in-plane resolution & standard deviation of the kernel, in pixels of a 512-pixel image & 1.5 & \textbf{3} & 6 \\
+Motion ghosting & patient motion during the acquisition & translation in pixels of a 512-pixel image, share of the k-space lines affected & (2, 25\%) & \textbf{(4, 40\%)} & (8, 50\%) \\
+Intensity remapping & another window and level, or another detector response & exponent $\gamma$ of $x\mapsto x^{\gamma}$ & 1.5 & \textbf{2.2} & 3.2 \\
+Bias field & coil sensitivity & standard deviation of the log gain of a smooth multiplicative field & 0.25 & \textbf{0.5} & 0.9 \\
+Low resolution & low-resolution acquisition & side in pixels of the reduced image, which is enlarged again (the networks read $224\times224$) & 112 & \textbf{64} & 40 \\
+JPEG compression & lossy archive & JPEG quality factor & 25 & \textbf{10} & 4 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize The fold models, $\alpha$, $\beta$, $r_0$, $\theta$, the temperatures, the weights of the static fusion, the stacking classifier and the choice of the best single expert are those fitted on the clean validation partitions; nothing is retrained. The Grad-CAM focus is computed again on every degraded image.}
+\end{table}
+
+\setcounter{table}{10}
+\begin{table}[htbp]
+\centering
+\caption{Stress test at severity 2 (Section VI-L): results of the methods on the clean and on the degraded test images, and paired differences. Every method is built as a deployed system would have it: its parameters are fixed on the clean Val-Tune images of each fold and applied unchanged to the degraded test images.}
+\label{tab:S11}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{3pt}
+\par\smallskip
+\textbf{(a) Macro-F1 (\%, mean over the five folds)}\par\smallskip
+\begin{tabular}{lcccccccc}
+\toprule
+Method & Clean & Noise & Blur & Motion & Gamma & Bias field & Low resolution & JPEG \\
+\midrule
+ELGMF & 98.3 & 80.3 & 75.2 & 97.0 & 85.0 & 90.2 & 54.8 & 81.0 \\
+ELGMF + temperature & 98.3 & 80.3 & 75.2 & 97.0 & 85.0 & 90.2 & 54.8 & 81.0 \\
+ELGMF, focus fixed & 98.5 & 74.4 & 81.9 & 97.9 & 79.0 & 93.4 & 53.0 & 87.9 \\
+B1 Uniform & 98.4 & 62.5 & 68.7 & 97.5 & 66.4 & 92.1 & 50.2 & 87.9 \\
+B1 + temperature & 98.4 & 62.5 & 68.7 & 97.5 & 66.4 & 92.1 & 50.2 & 87.9 \\
+B3 Confidence & 98.4 & 60.5 & 76.1 & 97.8 & 68.8 & 93.2 & 52.4 & 88.6 \\
+B4 Focus & 98.2 & 80.1 & 73.6 & 96.5 & 85.5 & 88.9 & 54.7 & 79.4 \\
+B6 Stacking & 98.6 & 76.1 & 82.8 & 97.6 & 68.4 & 91.9 & 57.8 & 87.2 \\
+Best Single ($E_4$) & 98.5 & 90.2 & 90.9 & 97.6 & 91.1 & 90.1 & 60.0 & 92.1 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textbf{(b) ECE (\%, mean over the five folds)}\par\smallskip
+\begin{tabular}{lcccccccc}
+\toprule
+Method & Clean & Noise & Blur & Motion & Gamma & Bias field & Low resolution & JPEG \\
+\midrule
+ELGMF & 1.87 & 7.26 & 3.78 & 4.91 & 3.91 & 2.82 & 17.36 & 4.06 \\
+ELGMF + temperature & 0.59 & 6.53 & 8.35 & 1.77 & 3.67 & 2.99 & 23.03 & 7.94 \\
+ELGMF, focus fixed & 2.53 & 8.14 & 4.80 & 6.36 & 6.25 & 5.39 & 16.88 & 5.42 \\
+B1 Uniform & 7.16 & 9.36 & 10.12 & 13.85 & 5.36 & 13.41 & 12.26 & 13.50 \\
+B1 + temperature & 0.74 & 14.23 & 10.12 & 2.17 & 13.33 & 1.96 & 22.94 & 2.80 \\
+B3 Confidence & 2.87 & 10.62 & 3.80 & 7.08 & 5.91 & 6.37 & 15.76 & 6.52 \\
+B4 Focus & 4.51 & 8.40 & 6.26 & 9.57 & 6.84 & 6.47 & 10.25 & 2.91 \\
+B6 Stacking & 0.57 & 9.52 & 6.55 & 0.91 & 16.55 & 2.66 & 22.16 & 4.34 \\
+Best Single ($E_4$) & 0.74 & 4.37 & 2.70 & 0.67 & 2.43 & 3.92 & 20.85 & 1.43 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textbf{(c) Selective risk (\%) at 88\% coverage, 7{,}023 pooled test images}\par\smallskip
+\begin{tabular}{lcccccccc}
+\toprule
+Method & Clean & Noise & Blur & Motion & Gamma & Bias field & Low resolution & JPEG \\
+\midrule
+ELGMF & 0.31 & 12.75 & 18.01 & 1.00 & 9.16 & 5.78 & 33.92 & 13.67 \\
+ELGMF + temperature & 0.36 & 13.16 & 18.24 & 0.99 & 9.37 & 5.79 & 34.08 & 13.85 \\
+ELGMF, focus fixed & 0.23 & 20.10 & 12.59 & 0.71 & 15.87 & 2.73 & 34.42 & 6.63 \\
+B1 Uniform & 0.21 & 27.70 & 22.25 & 0.57 & 27.20 & 3.30 & 37.07 & 7.23 \\
+B1 + temperature & 0.26 & 27.48 & 22.69 & 0.60 & 26.76 & 3.48 & 36.70 & 7.09 \\
+B3 Confidence & 0.23 & 28.83 & 16.78 & 0.73 & 24.79 & 2.65 & 35.21 & 6.42 \\
+B4 Focus & 0.45 & 13.11 & 20.32 & 1.46 & 8.74 & 7.09 & 34.71 & 14.94 \\
+B6 Stacking & 0.18 & 15.52 & 12.12 & 0.49 & 24.43 & 3.58 & 31.04 & 7.25 \\
+Best Single ($E_4$) & 0.18 & 5.47 & 4.34 & 0.34 & 4.09 & 4.53 & 30.21 & 3.43 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textbf{(d) ELGMF minus B1 Uniform (the decision rule)}\par\smallskip
+\begin{tabular}{lcccc}
+\toprule
+Condition & Macro-F1 (points) & Selective risk (points) & Result \\
+\midrule
+Noise & $+17.7$ $[+16.6,\,+18.6]$ & $-14.95$ $[-15.79,\,-13.96]$ & win \\
+Blur & $+6.6$ $[+5.7,\,+7.5]$ & $-4.24$ $[-5.00,\,-3.44]$ & win \\
+Motion & $-0.5$ $[-0.9,\,-0.2]$ & $+0.44$ $[+0.21,\,+0.63]$ & loss \\
+Gamma & $+18.6$ $[+17.6,\,+19.7]$ & $-18.04$ $[-19.03,\,-17.10]$ & win \\
+Bias field & $-2.0$ $[-2.5,\,-1.4]$ & $+2.48$ $[+2.05,\,+2.93]$ & loss \\
+Low resolution & $+4.6$ $[+3.7,\,+5.4]$ & $-3.16$ $[-3.88,\,-2.43]$ & win \\
+JPEG & $-6.8$ $[-7.6,\,-6.1]$ & $+6.44$ $[+5.81,\,+7.14]$ & loss \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textbf{(e) ELGMF minus Best Single}\par\smallskip
+\begin{tabular}{lccc}
+\toprule
+Condition & Macro-F1 (points) & Selective risk (points) \\
+\midrule
+Noise & $-9.9$ $[-10.7,\,-9.1]$ & $+7.28$ $[+6.66,\,+7.95]$ \\
+Blur & $-15.5$ $[-16.5,\,-14.6]$ & $+13.67$ $[+12.80,\,+14.58]$ \\
+Motion & $-0.7$ $[-1.0,\,-0.3]$ & $+0.66$ $[+0.42,\,+0.89]$ \\
+Gamma & $-5.9$ $[-6.7,\,-5.2]$ & $+5.06$ $[+4.42,\,+5.66]$ \\
+Bias field & $0.0$ $[-0.6,\,+0.7]$ & $+1.25$ $[+0.74,\,+1.78]$ \\
+Low resolution & $-5.3$ $[-6.4,\,-4.3]$ & $+3.71$ $[+2.86,\,+4.48]$ \\
+JPEG & $-11.0$ $[-11.9,\,-10.1]$ & $+10.24$ $[+9.42,\,+11.10]$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textbf{(f) ELGMF minus ELGMF with the focus scores fixed to their clean mean (the focus rule)}\par\smallskip
+\begin{tabular}{lcccc}
+\toprule
+Condition & Macro-F1 (points) & Selective risk (points) & Result \\
+\midrule
+Noise & $+5.8$ $[+4.9,\,+6.6]$ & $-7.35$ $[-8.02,\,-6.51]$ & win \\
+Blur & $-6.5$ $[-7.4,\,-5.6]$ & $+5.42$ $[+4.77,\,+6.12]$ & loss \\
+Motion & $-0.9$ $[-1.3,\,-0.6]$ & $+0.29$ $[+0.10,\,+0.49]$ & loss \\
+Gamma & $+5.9$ $[+5.1,\,+6.7]$ & $-6.72$ $[-7.36,\,-5.92]$ & win \\
+Bias field & $-3.3$ $[-3.8,\,-2.7]$ & $+3.04$ $[+2.61,\,+3.50]$ & loss \\
+Low resolution & $+1.9$ $[+1.1,\,+2.6]$ & $-0.50$ $[-1.13,\,+0.12]$ & win \\
+JPEG & $-6.9$ $[-7.7,\,-6.2]$ & $+7.04$ $[+6.41,\,+7.67]$ & loss \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize Panels (d) to (f): differences in percentage points with the 95\% percentile interval of a paired bootstrap (2{,}000 resamples of the 7{,}023 pooled test images); a positive macro-F1 difference and a negative risk difference favor ELGMF. Result: win when ELGMF is better on macro-F1 or on the selective risk (interval excluding 0) and worse on neither, loss in the reverse case, mixed when it is better on one and worse on the other. Decision rule of panel (d), fixed before the experiment (wins in at least 3 of 7 conditions and in at least 3 families, at most 1 loss): ELGMF has 4 wins and 3 losses and does not meet it. Focus rule of panel (f), fixed before any degraded focus score was computed (it helps with at least 3 wins in 2 families and at most 1 loss, it hurts with at least 3 losses and more losses than wins): 3 wins and 4 losses, so the observed focus hurts.}
+\end{table}
+
+\setcounter{table}{11}
+\begin{table}[htbp]
+\centering
+\caption{Exploratory analyses of the stress test (Section VI-L). They were written after the results of the stress test had been seen, they are not part of the decision rules, and they describe what happens in this data without identifying a cause.}
+\label{tab:S12}
+\scriptsize
+\renewcommand{\arraystretch}{1.0}\setlength{\tabcolsep}{3pt}
+\par\smallskip
+\textbf{(a) Gate logit of the three CNN experts and ranking of a right and a wrong expert on the same image}\par\smallskip
+\begin{tabular}{lccccc}
+\toprule
+Condition & Focus term, share of the variance (\%) & Pairs & Confidence (\%) & Focus score (\%) & Gate logit (\%) \\
+\midrule
+Clean & 98 & 626 & 74.6 & 57.8 & 65.7 \\
+Noise & 92 & 4{,}886 & 72.2 & 70.7 & 74.7 \\
+Blur & 92 & 4{,}592 & 73.6 & 54.2 & 62.8 \\
+Motion & 97 & 1{,}068 & 77.0 & 50.4 & 60.6 \\
+Gamma & 91 & 6{,}602 & 78.4 & 85.7 & 89.8 \\
+Bias field & 93 & 3{,}196 & 74.3 & 57.1 & 64.7 \\
+Low resolution & 90 & 4{,}176 & 66.3 & 55.4 & 59.1 \\
+JPEG & 93 & 3{,}708 & 70.3 & 25.5 & 36.7 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textbf{(b) Handcrafted experts: macro-F1 (\%), images given to the most predicted class (\%), mean confidence, accuracy when the confidence is at least 0.9 (\%) with the share of such images in brackets}\par\smallskip
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{LBP + KNN ($E_1$)} & \multicolumn{4}{c}{GLCM + MLP ($E_2$)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Condition & F1 & Class & Conf. & Acc. (share) & F1 & Class & Conf. & Acc. (share) \\
+\midrule
+Clean & 93.8 & 28 & 0.94 & 98 (88) & 81.5 & 29 & 0.81 & 96 (43) \\
+Noise & 12.5 & 98 & 0.97 & 29 (96) & 30.0 & 63 & 0.92 & 49 (74) \\
+Blur & 22.4 & 57 & 0.74 & 43 (37) & 20.6 & 83 & 0.79 & 37 (28) \\
+Motion & 71.4 & 32 & 0.89 & 82 (73) & 69.6 & 33 & 0.76 & 91 (28) \\
+Gamma & 45.4 & 52 & 0.89 & 60 (72) & 25.4 & 66 & 0.92 & 44 (74) \\
+Bias field & 86.5 & 29 & 0.92 & 95 (79) & 49.9 & 37 & 0.76 & 73 (30) \\
+Low resolution & 20.3 & 52 & 0.70 & 34 (28) & 22.5 & 78 & 0.77 & 40 (22) \\
+JPEG & 41.7 & 44 & 0.84 & 62 (54) & 67.0 & 36 & 0.76 & 91 (31) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\textbf{(c) ELGMF with five experts against the same gate on the three CNN experts only}\par\smallskip
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Five experts} & \multicolumn{2}{c}{Three CNNs} & \multicolumn{2}{c}{Three CNNs minus five} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Condition & Macro-F1 & Risk & Macro-F1 & Risk & Macro-F1 & Risk \\
+\midrule
+Clean & 98.3 & 0.31 & 98.4 & 0.21 & $+0.1$ $[0.0,\,+0.2]$ & $-0.10$ $[-0.21,\,-0.02]$ \\
+Noise & 80.3 & 12.75 & 83.2 & 10.31 & $+2.9$ $[+2.4,\,+3.3]$ & $-2.44$ $[-2.82,\,-2.10]$ \\
+Blur & 75.2 & 18.01 & 79.9 & 13.01 & $+4.6$ $[+4.0,\,+5.1]$ & $-5.00$ $[-5.46,\,-4.44]$ \\
+Motion & 97.0 & 1.00 & 97.3 & 0.47 & $+0.3$ $[+0.1,\,+0.6]$ & $-0.53$ $[-0.73,\,-0.32]$ \\
+Gamma & 85.0 & 9.16 & 88.8 & 6.21 & $+3.8$ $[+3.2,\,+4.2]$ & $-2.94$ $[-3.41,\,-2.56]$ \\
+Bias field & 90.2 & 5.78 & 89.4 & 5.31 & $-0.8$ $[-1.1,\,-0.5]$ & $-0.47$ $[-0.76,\,-0.16]$ \\
+Low resolution & 54.8 & 33.92 & 58.3 & 30.05 & $+3.5$ $[+3.1,\,+4.1]$ & $-3.87$ $[-4.36,\,-3.37]$ \\
+JPEG & 81.0 & 13.67 & 83.4 & 11.12 & $+2.4$ $[+1.9,\,+2.8]$ & $-2.56$ $[-2.94,\,-2.17]$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\scriptsize (a) Variances are taken over the 7{,}023 pooled test images and averaged over the three CNN experts; the share is that of the focus term $\beta R_i$ in the sum of the variances of $\alpha S_i$ and $\beta R_i$. A pair is formed by two CNN experts of which one is right and the other wrong on the same image; the columns give the share of pairs in which the right expert has the higher value (a tie counts one half), 50\% meaning that the value does not tell them apart. (c) Macro-F1 in \%, mean over the folds; selective risk in \% at 88\% coverage on the pooled images; the differences are in points, with the 95\% interval of a paired bootstrap.}
+\end{table}
+
+\end{document}

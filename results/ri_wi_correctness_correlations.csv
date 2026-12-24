@@ -1,0 +1,4 @@
+Expert,"r(Ri,wi)","p(Ri,wi)","r(Ri,correct_i)","p(Ri,correct_i)","r(wi,correct_i)","p(wi,correct_i)","r(Si,wi)","r(wi,correct_fus)"
+E3 MobileNet,+0.5004,0.00e+00,-0.2015,3.04e-65,-0.0617,2.33e-07,-0.0056,-0.1585
+E4 EfficientNet,+0.8458,0.00e+00,-0.0475,6.80e-05,+0.0100,4.04e-01,+0.0301,+0.0157
+E5 SqueezeNet,+0.7581,0.00e+00,-0.0145,2.24e-01,+0.0625,1.62e-07,+0.1111,+0.0316
